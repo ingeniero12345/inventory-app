@@ -1,0 +1,29 @@
+# Java / Maven
+target/
+*.jar
+*.war
+*.class
+.mvn/
+!.mvn/wrapper/maven-wrapper.jar
+
+# Node / Quasar
+node_modules/
+dist/
+.quasar/
+*.log
+
+# Environment
+.env
+!.env.example
+
+# IDE
+.idea/
+.vscode/
+*.iml
+
+# OS
+.DS_Store
+Thumbs.db
+
+# Docker
+postgres_data/
