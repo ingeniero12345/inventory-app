@@ -1,7 +1,7 @@
-// app global css in SCSS form
-@import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap');
+// Critical font-display fix for icon fonts
+@font-face { font-display: swap; }
 
-* { font-family: 'Inter', sans-serif; }
+* { font-family: 'Roboto', 'Helvetica Neue', Helvetica, Arial, sans-serif; }
 
 .page-container {
   padding: 24px;
@@ -25,4 +25,22 @@
   padding: 4px 12px;
   font-size: 0.75rem;
   font-weight: 600;
+}
+
+// Fix contrast ratio — Quasar caption default is rgba(0,0,0,0.54) which fails WCAG AA
+// Must be at least 4.5:1 against white background → use rgba(0,0,0,0.70) = #4d4d4d
+.q-item__label--caption {
+  color: rgba(0, 0, 0, 0.70) !important;
+}
+
+// Fix secondary text contrast throughout
+.text-caption,
+.q-field__label,
+.q-item__label.ellipsis + .q-item__label {
+  color: rgba(0, 0, 0, 0.70) !important;
+}
+
+// Ensure chip text on colored backgrounds has good contrast
+.q-chip {
+  font-weight: 500;
 }

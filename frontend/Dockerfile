@@ -2,18 +2,19 @@
 FROM node:20-alpine AS builder
 WORKDIR /app
 
-# Install Quasar CLI globally
-RUN npm install -g @quasar/cli
+# Install Quasar CLI + Python (for post-build preload injection)
+RUN npm install -g @quasar/cli && apk add --no-cache python3
 
-# Copy dependency manifests first (layer cache)
+# Cache dependencies
 COPY package.json package-lock.json .npmrc ./
-
-# Install dependencies (legacy-peer-deps comes from .npmrc)
 RUN npm ci
 
 # Copy source and build
 COPY . .
 RUN quasar build
+
+# Post-build: inject preload tags to eliminate render-blocking CSS cascade
+RUN python3 scripts/inject-preloads.py
 
 # ── Stage 2: Serve with Nginx ───────────────────────────────────────────────
 FROM nginx:1.25-alpine

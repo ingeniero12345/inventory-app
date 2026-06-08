@@ -49,11 +49,13 @@
         </template>
         <template #body-cell-actions="props">
           <q-td :props="props">
-            <q-btn flat round dense icon="edit" color="orange" size="sm" @click="openDialog(props.row)">
+            <q-btn flat round dense icon="edit" color="orange" size="sm"
+              :aria-label="`Edit ${props.row.name || props.row.productName}`" @click="openDialog(props.row)">
               <q-tooltip>Edit</q-tooltip>
             </q-btn>
-            <q-btn flat round dense icon="delete" color="red" size="sm" class="q-ml-xs"
-              @click="confirmDelete(props.row)">
+            <q-btn flat round dense icon="delete" color="red" size="sm"
+                :aria-label="`Delete ${props.row.name || props.row.productName}`"
+                @click="confirmDelete(props.row)">
               <q-tooltip>Delete</q-tooltip>
             </q-btn>
           </q-td>

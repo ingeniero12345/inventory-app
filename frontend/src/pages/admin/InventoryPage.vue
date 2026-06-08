@@ -18,11 +18,11 @@
               outlined emit-value map-options @update:model-value="loadInventory(true)" />
           </div>
           <div class="col-auto" v-if="selectedCompany">
-            <q-btn color="primary" icon="add" label="Add to Inventory" rounded unelevated
+            <q-btn color="primary" icon="add" label="Add to Inventory" aria-label="Add product to inventory" rounded unelevated
               class="q-mr-sm" @click="openDialog()" />
-            <q-btn color="green-7" icon="picture_as_pdf" label="Download PDF" rounded unelevated
+            <q-btn color="green-7" icon="picture_as_pdf" label="Download PDF" aria-label="Download inventory PDF" rounded unelevated
               class="q-mr-sm" @click="downloadPdf" :loading="pdfLoading" />
-            <q-btn color="orange-7" icon="email" label="Send PDF" rounded unelevated
+            <q-btn color="orange-7" icon="email" label="Send PDF" aria-label="Send inventory PDF by email" rounded unelevated
               @click="emailDialog = true" />
           </div>
         </div>
@@ -65,11 +65,13 @@
         </template>
         <template #body-cell-actions="props">
           <q-td :props="props">
-            <q-btn flat round dense icon="edit" color="orange" size="sm" @click="openDialog(props.row)">
+            <q-btn flat round dense icon="edit" color="orange" size="sm"
+              :aria-label="`Edit ${props.row.name || props.row.productName}`" @click="openDialog(props.row)">
               <q-tooltip>Edit quantity</q-tooltip>
             </q-btn>
-            <q-btn flat round dense icon="delete" color="red" size="sm" class="q-ml-xs"
-              @click="confirmDelete(props.row)">
+            <q-btn flat round dense icon="delete" color="red" size="sm"
+                :aria-label="`Delete ${props.row.name || props.row.productName}`"
+                @click="confirmDelete(props.row)">
               <q-tooltip>Remove</q-tooltip>
             </q-btn>
           </q-td>

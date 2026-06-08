@@ -3,19 +3,9 @@ const { configure } = require('quasar/wrappers')
 
 module.exports = configure(function (ctx) {
   return {
-    // Boot files run before app mounts
-    boot: [
-      'pinia',   // must be first so stores work in router guards
-      'axios',
-    ],
-
+    boot: ['pinia', 'axios'],
     css: ['app.scss'],
-
-    extras: [
-      'roboto-font',
-      'material-icons',
-      'mdi-v7',
-    ],
+    extras: ['material-icons', 'mdi-v7'],
 
     build: {
       target: {
@@ -24,11 +14,23 @@ module.exports = configure(function (ctx) {
       },
       vueRouterMode: 'history',
       vueRouterBase: '/',
-      // In Docker production build, API calls go through Nginx proxy (relative URL)
-      // In local dev, proxy is handled by Quasar devServer below
       env: {
         DEV: ctx.dev ? 'true' : '',
-        API_URL: process.env.API_URL || 'http://localhost:8080',
+        API_URL: process.env.API_URL || 'http://localhost:8090',
+      },
+      extendViteConf (viteConf) {
+        viteConf.build = viteConf.build || {}
+        viteConf.build.cssCodeSplit = true
+        viteConf.build.rollupOptions = {
+          output: {
+            manualChunks (id) {
+              if (id.includes('node_modules/axios'))  return 'axios'
+              if (id.includes('node_modules/pinia'))  return 'pinia'
+              if (id.includes('node_modules/quasar')) return 'quasar'
+              if (id.includes('node_modules/vue'))    return 'vue'
+            }
+          }
+        }
       },
     },
 
@@ -37,7 +39,7 @@ module.exports = configure(function (ctx) {
       port: 9000,
       proxy: {
         '/api': {
-          target: process.env.API_URL || 'http://localhost:8080',
+          target: process.env.API_URL || 'http://localhost:8090',
           changeOrigin: true,
         },
       },
@@ -52,6 +54,6 @@ module.exports = configure(function (ctx) {
       plugins: ['Notify', 'Loading', 'Dialog', 'LocalStorage'],
     },
 
-    animations: 'all',
+    animations: [],
   }
 })

@@ -33,15 +33,18 @@
         <template #body-cell-actions="props">
           <q-td :props="props">
             <q-btn flat round dense icon="visibility" color="blue" size="sm"
+              :aria-label="`View company ${props.row.name}`"
               @click="viewCompany(props.row)">
               <q-tooltip>View</q-tooltip>
             </q-btn>
             <template v-if="authStore.isAdmin">
               <q-btn flat round dense icon="edit" color="orange" size="sm"
+                :aria-label="`Edit company ${props.row.name}`"
                 @click="openDialog(props.row)" class="q-ml-xs">
                 <q-tooltip>Edit</q-tooltip>
               </q-btn>
               <q-btn flat round dense icon="delete" color="red" size="sm"
+                :aria-label="`Delete company ${props.row.name}`"
                 @click="confirmDelete(props.row)" class="q-ml-xs">
                 <q-tooltip>Delete</q-tooltip>
               </q-btn>
